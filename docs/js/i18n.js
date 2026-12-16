@@ -19,7 +19,7 @@ export const I18N = {
     'hero.contact': 'ENTRE EM CONTATO',
 
     'about.tag': '<span class="b">Sobre</span> <span class="a">Mim</span>',
-    'about.text': `Formado em Contabilidade pela Universidade Potiguar, além de possuir Pós graduação em Gestão Orçamentária e Financeira, e MBA em Planejamento, Finanças e Orçamento Público, ambas pela Faculdade Iguacu- RJ. Atualmente estou cursando Análise e Desenvolvimento de Sistemas pelo Faculdade Senac/RN. Meu trabalho é compreender as necessidades do negócio e transformar informações em soluções que contribuam para decisões mais assertivas. Busco simplificar processos, identificar oportunidades de melhoria e desenvolver iniciativas que gerem resultados concretos para a organização.`,
+    'about.text': `Formado em Contabilidade pela Universidade Potiguar, além de possuir Pós graduação em Gestão Orçamentária e Financeira, e MBA em Planejamento, Finanças e Orçamento Público, ambas pela Faculdade Iguaçu/RJ. Atualmente estou cursando Análise e Desenvolvimento de Sistemas pela Faculdade Senac/RN. Meu trabalho é compreender as necessidades do negócio e transformar informações em soluções que contribuam para decisões mais assertivas. Busco simplificar processos, identificar oportunidades de melhoria e desenvolver iniciativas que gerem resultados concretos para a organização.`,
 
     'services.title': '<span class="b">O</span> <span class="i">que</span><br /><span class="b">eu</span> <span class="a">faço</span>',
     'label.desc': 'Descrição', 'label.skills': 'Skills & ferramentas', 'label.tech': 'Tecnologias',
@@ -92,7 +92,7 @@ export const I18N = {
     'hero.contact': 'GET IN TOUCH',
 
     'about.tag': '<span class="b">About</span> <span class="a">me</span>',
-    'about.text': `I have a degree in Accounting from ${unp}, as well as a postgraduate degree in Budgetary and Financial Management and an MBA in Public Planning, Finance, and Budgeting, both from ${faculdadeIguacu}. I am currently studying Systems Analysis and Development at ${senac}. My work involves understanding business needs and turning information into solutions that support better-informed decisions. I aim to simplify processes, identify improvement opportunities, and develop initiatives that deliver tangible results for the organization.`,
+    'about.text': `I have a degree in Accounting from Universidade Potiguar, as well as a postgraduate degree in Budgetary and Financial Management and an MBA in Public Planning, Finance, and Budgeting, both from Faculdade Iguaçu/RJ. I am currently studying Systems Analysis and Development at Faculdade Senac/RN. My work involves understanding business needs and turning information into solutions that support better-informed decisions. I aim to simplify processes, identify improvement opportunities, and develop initiatives that deliver tangible results for the organization.`,
 
     'services.title': '<span class="b">What</span><br /><span class="b">I</span> <span class="a">do</span>',
     'label.desc': 'Description', 'label.skills': 'Skills & tools', 'label.tech': 'Tech',
@@ -165,7 +165,7 @@ export const I18N = {
     'hero.contact': 'PONTE EN CONTACTO',
 
     'about.tag': '<span class="b">Sobre</span> <span class="a">mí</span>',
-    'about.text': `Soy graduado en Contabilidad por ${unp}, y además tengo un posgrado en Gestión Presupuestaria y Financiera y un MBA en Planificación, Finanzas y Presupuesto Público, ambos por ${faculdadeIguacu}. Actualmente estoy cursando Análisis y Desarrollo de Sistemas en ${senac}. Mi trabajo consiste en comprender las necesidades del negocio y transformar la información en soluciones que contribuyan a tomar decisiones más acertadas. Busco simplificar procesos, identificar oportunidades de mejora y desarrollar iniciativas que generen resultados concretos para la organización.`,
+    'about.text': `Soy graduado en Contabilidad por Universidade Potiguar, y además tengo un posgrado en Gestión Presupuestaria y Financiera y un MBA en Planificación, Finanzas y Presupuesto Público, ambos por Faculdade Iguaçu/RJ. Actualmente estoy cursando Análisis y Desarrollo de Sistemas en Faculdade Senac/RN. Mi trabajo consiste en comprender las necesidades del negocio y transformar la información en soluciones que contribuyan a tomar decisiones más acertadas. Busco simplificar procesos, identificar oportunidades de mejora y desarrollar iniciativas que generen resultados concretos para la organización.`,
 
     'services.title': '<span class="b">Lo</span> <span class="i">que</span><br /><span class="a">hago</span>',
     'label.desc': 'Descripción', 'label.skills': 'Skills y herramientas', 'label.tech': 'Tecnologías',
