@@ -19,7 +19,7 @@ export const I18N = {
     'hero.contact': 'ENTRE EM CONTATO',
 
     'about.tag': '<span class="b">Sobre</span> <span class="a">Mim</span>',
-    'about.text': `Formado em Contabilidade pela ${unp}, além de possuir Pós graduação em Gestão Orçamentária e Financeira, e MBA em Planejamento, Finanças e Orçamento Público, ambas pela ${faculdadeIguacu}. Atualmente estou cursando Análise e Desenvolvimento de Sistemas pelo ${senac}. Meu trabalho é compreender as necessidades do negócio e transformar informações em soluções que contribuam para decisões mais assertivas. Busco simplificar processos, identificar oportunidades de melhoria e desenvolver iniciativas que gerem resultados concretos para a organização.`,
+    'about.text': `Formado em Contabilidade pela Universidade Potiguar, além de possuir Pós graduação em Gestão Orçamentária e Financeira, e MBA em Planejamento, Finanças e Orçamento Público, ambas pela Faculdade Iguacu- RJ. Atualmente estou cursando Análise e Desenvolvimento de Sistemas pelo Faculdade Senac/RN. Meu trabalho é compreender as necessidades do negócio e transformar informações em soluções que contribuam para decisões mais assertivas. Busco simplificar processos, identificar oportunidades de melhoria e desenvolver iniciativas que gerem resultados concretos para a organização.`,
 
     'services.title': '<span class="b">O</span> <span class="i">que</span><br /><span class="b">eu</span> <span class="a">faço</span>',
     'label.desc': 'Descrição', 'label.skills': 'Skills & ferramentas', 'label.tech': 'Tecnologias',
