@@ -3,12 +3,54 @@ import { I18N } from './i18n.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ---------- E-mail: troque aqui e ele muda no topo, no Contato e no link "Email ↗" ---------- */
-const CONTACT_EMAIL = 'joaomesquita204@gmail.com';
-document.querySelectorAll('[data-email]').forEach((a) => {
-  a.textContent = CONTACT_EMAIL;
-  a.href = `mailto:${CONTACT_EMAIL}`;
+const CONTACT_EMAIL = 'dev.carlos.euclides@gmail.com';
+document.querySelectorAll('[data-email]').forEach((el) => {
+  el.textContent = CONTACT_EMAIL;
+  if (el.tagName === 'A') el.href = `mailto:${CONTACT_EMAIL}`;
 });
 document.querySelectorAll('[data-email-link]').forEach((a) => { a.href = `mailto:${CONTACT_EMAIL}`; });
+
+function getCurrentLang() {
+  try {
+    const lang = localStorage.getItem('lang') || 'pt';
+    return I18N[lang] ? lang : 'pt';
+  } catch {
+    return 'pt';
+  }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch {}
+  ta.remove();
+}
+
+document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+  let resetTimer = 0;
+  btn.addEventListener('click', async () => {
+    await copyText(CONTACT_EMAIL);
+    const label = btn.querySelector('span') || btn;
+    label.textContent = I18N[getCurrentLang()]['contact.copied'];
+    btn.classList.add('copied');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.classList.remove('copied');
+      label.textContent = I18N[getCurrentLang()]['contact.copy'];
+    }, 2200);
+  });
+});
 
 /* ---------- Ícones de tecnologia (Devicon via CDN + alguns desenhados aqui) ---------- */
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
@@ -68,15 +110,6 @@ function renderTech(list, withBubble) {
 document.querySelectorAll('.tech-grid').forEach((ul) => renderTech(ul, true));
 document.querySelectorAll('.ptech').forEach((ul) => renderTech(ul, false));
 
-/* ---------- Vídeos de capa dos projetos: tocam só quando visíveis ---------- */
-const videoIO = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) e.target.play().catch(() => {});
-    else e.target.pause();
-  }
-}, { threshold: 0.4 });
-document.querySelectorAll('video[data-autoplay]').forEach((v) => videoIO.observe(v));
-
 /* ---------- Revelar ao entrar na tela ---------- */
 // Os cards de serviço começam recortados (área zero), então observamos a lista e marcamos os filhos
 const io = new IntersectionObserver((entries) => {
@@ -106,6 +139,7 @@ cards.forEach((card) => {
 
 /* ---------- Sobre: palavras acendem conforme a rolagem ---------- */
 const about = document.querySelector('.about');
+const hero = document.querySelector('.hero');
 const aboutText = document.querySelector('[data-words]');
 // Garante o texto mesmo se main.js ainda não tiver aplicado o idioma
 if (!aboutText.textContent.trim()) {
@@ -145,20 +179,6 @@ window.addEventListener('langchange', () => { splitWords(); onScroll(); });
 const timeline = document.querySelector('.timeline');
 const jobs = [...document.querySelectorAll('.job')];
 
-/* ---------- Projetos: rolagem vertical vira movimento horizontal ---------- */
-const projects = document.querySelector('.projects');
-const track = document.querySelector('.projects-track');
-const pcards = [...track.children];
-const counter = document.querySelector('[data-counter]');
-document.querySelector('[data-total]').textContent = String(pcards.length).padStart(2, '0');
-let travel = 0;
-function measureProjects() {
-  travel = Math.max(0, track.scrollWidth - window.innerWidth);
-  track.classList.toggle('fits', travel === 0);
-  projects.classList.toggle('fits', travel === 0); // sem carrossel: esconde contador e barra
-  projects.style.setProperty('--projects-h', `${window.innerHeight + travel}px`);
-}
-
 /* ---------- Menu: link da seção atual ---------- */
 const navLinks = [...document.querySelectorAll('.nav a')];
 const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
@@ -166,13 +186,18 @@ const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('hr
 function onScroll() {
   const vh = window.innerHeight;
   document.body.classList.toggle('scrolled', window.scrollY > 40);
+  hero.style.setProperty('--hero-out', clamp(window.scrollY / (vh * 0.45), 0, 1).toFixed(3));
 
   // Sobre
   const ar = about.getBoundingClientRect();
-  const ap = clamp(-ar.top / (ar.height - vh), 0, 1);
-  about.style.setProperty('--about-in', clamp((vh - ar.top) / vh * 1.4 - 0.4, 0, 1).toFixed(3));
-  const lit = Math.round(clamp(ap * 1.35, 0, 1) * words.length);
-  words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+  const aboutProgress = clamp((vh - ar.top) / Math.max(1, vh), 0, 1);
+  about.style.setProperty('--about-in', aboutProgress.toFixed(3));
+  const lit = Math.round(aboutProgress * words.length);
+  words.forEach((w, i) => {
+    const isLit = i < lit;
+    w.classList.toggle('lit', isLit);
+    w.classList.toggle('near', !isLit && i < lit + 5);
+  });
 
   // Carreira
   const tr = timeline.getBoundingClientRect();
@@ -185,13 +210,6 @@ function onScroll() {
   }
   jobs.forEach((j) => j.classList.toggle('active', j === best && bestDist < vh * 0.45));
 
-  // Projetos
-  const pr = projects.getBoundingClientRect();
-  const pp = clamp(-pr.top / Math.max(1, pr.height - vh), 0, 1);
-  track.style.setProperty('--x', (pp * travel).toFixed(1));
-  projects.style.setProperty('--p', pp.toFixed(3));
-  counter.textContent = String(Math.min(pcards.length, Math.floor(pp * (pcards.length - 1) + 0.5) + 1)).padStart(2, '0');
-
   // Menu
   let current = -1;
   navTargets.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < vh * 0.5) current = i; });
@@ -199,12 +217,12 @@ function onScroll() {
 }
 
 /* ---------- Navegação: rolagem suave até cada seção ---------- */
-// Onde cada aba "pousa": no Sobre, num ponto em que o texto já está acendendo; no Contato, no fim da página
+// O link Sobre pousa no início da seção; Contato, no fim da página.
 function navTarget(hash) {
   const vh = window.innerHeight;
   const maxY = document.documentElement.scrollHeight - vh;
   if (hash === '#inicio') return 0;
-  if (hash === '#sobre') return about.offsetTop + (about.offsetHeight - vh) * 0.75;
+  if (hash === '#sobre') return Math.min(maxY, about.offsetTop);
   if (hash === '#contato') return maxY;
   const el = document.querySelector(hash);
   return el ? Math.min(maxY, el.getBoundingClientRect().top + window.scrollY) : null;
@@ -243,7 +261,6 @@ document.addEventListener('click', (e) => {
   history.replaceState(null, '', hash);
 });
 
-measureProjects();
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', () => { measureProjects(); onScroll(); });
+window.addEventListener('resize', onScroll);
 onScroll();

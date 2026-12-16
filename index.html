@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jhota — Software Engineer</title>
-  <meta name="description" content="Portfólio de João — Software Engineer, data analytics, Python, SQL e AWS." />
+  <title>Carlos Euclides - Bussiness Intelligence</title>
+  <meta name="description" content="Portfólio de Carlos Euclides — data analytics, Python, SQL" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,300;1,500&family=Kalam:wght@400&family=Outfit:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/sections.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="#inicio">JHOTA</a>
+    <a class="logo" href="#inicio">
+      <span class="logo-mark" aria-hidden="true">CE</span>
+      <span>Carlos Euclides</span>
+    </a>
     <!-- O e-mail vem de CONTACT_EMAIL em js/sections.js (preenche todos os [data-email]) -->
-    <a class="mail" data-email href="#"></a>
+    <div class="topbar-contacts">
+      <a class="mail" data-email href="#"></a>
+      <a class="topbar-whatsapp" href="https://wa.me/558488618300" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#ffffff" d="M12.03 5.25a6.72 6.72 0 0 0-5.78 10.15l-.95 3.45 3.53-.92a6.72 6.72 0 1 0 3.2-12.68zm0 12.3a5.54 5.54 0 0 1-2.83-.78l-.2-.12-2.09.55.56-2.04-.13-.21a5.57 5.57 0 1 1 4.69 2.6zm3.06-4.17c-.17-.08-.99-.49-1.15-.54-.15-.06-.27-.08-.38.08-.11.17-.43.54-.53.66-.1.11-.2.13-.36.04-.17-.08-.71-.26-1.35-.83-.5-.45-.84-1-.94-1.17-.1-.17-.01-.26.07-.34.08-.08.17-.2.25-.3.08-.1.11-.17.17-.28.06-.11.03-.21-.01-.29-.04-.08-.38-.92-.52-1.26-.14-.33-.28-.29-.38-.29h-.32c-.11 0-.29.04-.45.21-.15.17-.59.58-.59 1.4 0 .83.6 1.63.69 1.74.08.11 1.19 1.82 2.88 2.55.4.17.72.28.96.36.4.13.77.11 1.06.07.32-.05.99-.4 1.13-.8.14-.39.14-.73.1-.8-.04-.07-.15-.11-.32-.2z"/></svg>
+        <span>+55 (84) 8861-8300</span>
+      </a>
+    </div>
     <nav class="nav">
       <a href="#sobre" data-i18n="nav.about">Sobre</a>
       <a href="#servicos" data-i18n="nav.what">O que eu faço</a>
@@ -41,18 +42,24 @@
     </button>
   </header>
 
-  <!-- Avatar 3D fixo: no hero fica centralizado; no "Sobre" a câmera aproxima e ele vai para a esquerda -->
-  <canvas id="avatar" aria-label="Avatar 3D que acompanha o cursor"></canvas>
-
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-left">
-        <p class="greet" data-i18n="hero.greet">Olá! Eu sou</p>
-        <h1 class="name"><span class="name-first">João</span><span class="name-last">Mesquita</span></h1>
-      </div>
-      <div class="hero-right">
-        <p class="stack">data analytics · python · sql · aws</p>
-        <h2 class="role"><span>SOFTWARE</span><span>ENGINEER</span></h2>
+      <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/hero-video-poster.jpg" aria-hidden="true">
+        <source src="assets/hero-video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="greet" data-i18n="hero.greet">Olá! eu sou</p>
+          <h1 class="name"><span class="name-first">Carlos</span><span class="name-last">Euclides</span></h1>
+          <p class="stack">excel · power bi · python · sql </p>
+          <h2 class="role"><span>Analista</span><span>de Dados</span></h2>
+          <div class="hero-actions">
+            <a class="hero-cta" href="#projetos"><span data-i18n="hero.cta">CONHEÇA OS MEUS PROJETOS</span></a>
+            <a class="hero-cta" href="assets/projects/CV_Carlos_Euclides_de_Souza-2026.pdf" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.cv">BAIXAR MEU CURRÍCULO EM PDF</span>
+            </a>
+          </div>
+        </div>
       </div>
       <span class="scroll-hint" aria-hidden="true"></span>
     </section>
@@ -60,60 +67,69 @@
     <!-- SOBRE -->
     <section class="about" id="sobre">
       <div class="about-sticky">
+        <figure class="about-portrait">
+          <img
+            src="assets/avatar.png"
+            alt="Retrato de Carlos Euclides"
+            width="408"
+            height="612"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
         <div class="about-copy">
-          <p class="script-label" data-i18n="about.tag">Sobre mim</p>
+          <h2 class="mix-title about-title" data-i18n-html="about.tag">
+            <span class="b">Sobre</span> <span class="a">Mim</span>
+          </h2>
           <p class="about-text" data-words data-i18n-html="about.text"></p>
         </div>
       </div>
     </section>
 
-    <!-- O QUE EU FAÇO: avatar na mesa + cards com borda tracejada -->
+    <!-- O QUE EU FAÇO -->
     <section class="services" id="servicos">
-      <h2 class="mix-title reveal">
-        <span class="b" data-i18n="services.t1">O</span> <span class="i" data-i18n="services.t2">que</span><br />
-        <span class="b" data-i18n="services.t3">eu</span> <span class="a" data-i18n="services.t4">faço</span>
+      <h2 class="mix-title reveal" data-i18n-html="services.title">
+        <span class="b">O</span> <span class="i">que</span><br />
+        <span class="b">eu</span> <span class="a">faço</span>
       </h2>
-      <div class="desk-stage">
-        <canvas id="desk" aria-label="Avatar 3D trabalhando no computador"></canvas>
-      </div>
       <div class="svc-list">
         <article class="svc open">
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           <button class="svc-head" aria-expanded="true">
-            <h3 data-i18n="svc1.title">DATA &amp; PRODUCT ANALYTICS</h3>
+            <h3 data-i18n="svc1.title">Business Intelligence e Análise de Dados</h3>
             <span class="chev" aria-hidden="true"></span>
           </button>
           <div class="svc-body"><div>
             <h4 data-i18n="label.desc">Descrição</h4>
-            <p data-i18n="svc1.desc">Análise exploratória de dados, definição e acompanhamento de métricas de produto (CX/BUPJ), modelagem analítica e criação de relatórios que respondem a perguntas reais de negócio.</p>
+            <p data-i18n="svc1.desc">Transformação de dados em informações relevantes para a gestão. Desenvolvimento de dashboards, estruturação de indicadores e análises gerenciais que permitem acompanhar resultados, identificar oportunidades e oferecer maior clareza para a tomada de decisão.</p>
             <h4 data-i18n="label.skills">Skills &amp; ferramentas</h4>
-            <ul class="tags"><li>Python</li><li>SQL</li><li>Pandas</li><li>Power BI</li><li data-i18n="svc1.excel">Excel Avançado</li></ul>
+            <ul class="tags"><li data-i18n="svc1.tag1">Modelagem de Dados</li><li data-i18n="svc1.tag2">Inteligência de Negócios</li><li data-i18n="svc1.tag3">Suporte à Decisão</li><li data-i18n="svc1.tag4">Power BI</li><li data-i18n="svc1.excel">Excel Avançado</li></ul>
           </div></div>
         </article>
         <article class="svc">
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           <button class="svc-head" aria-expanded="false">
-            <h3 data-i18n="svc2.title">ENGENHARIA DE DADOS &amp; SOFTWARE</h3>
+            <h3 data-i18n="svc2.title">Planejamento e Gestão de Negócios</h3>
             <span class="chev" aria-hidden="true"></span>
           </button>
           <div class="svc-body"><div>
             <h4 data-i18n="label.desc">Descrição</h4>
-            <p data-i18n="svc2.desc">Desenvolvimento de pipelines de extração e tratamento de dados (ETL), integração de APIs, manipulação de bancos de dados relacionais e construção de aplicações escaláveis.</p>
+            <p data-i18n="svc2.desc">Atuação no planejamento, acompanhamento e controle de resultados, com foco na gestão financeira, orçamentária e operacional. Análise de receitas, despesas, custos e investimentos, contribuindo para melhorar a eficiência e apoiar decisões gerenciais.</p>
             <h4 data-i18n="label.skills">Skills &amp; ferramentas</h4>
-            <ul class="tags"><li>Python</li><li>Java</li><li>SQL</li><li>PostgreSQL</li><li>C / C++</li><li>JavaScript</li></ul>
+            <ul class="tags"><li data-i18n="svc2.tag1">Gestão Financeira</li><li data-i18n="svc2.tag2">Orçamento</li><li data-i18n="svc2.tag3">Sistemas ERP</li><li data-i18n="svc2.tag4">Power BI</li><li data-i18n="svc2.tag5">Power Query</li><li data-i18n="svc2.tag6">Excel</li><li data-i18n="svc2.tag7">SQL</li></ul>
           </div></div>
         </article>
         <article class="svc">
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           <button class="svc-head" aria-expanded="false">
-            <h3 data-i18n="svc3.title">CLOUD &amp; AUTOMAÇÃO DE PROCESSOS</h3>
+            <h3 data-i18n="svc3.title">Processos, Automação e Eficiência Operacional</h3>
             <span class="chev" aria-hidden="true"></span>
           </button>
           <div class="svc-body"><div>
             <h4 data-i18n="label.desc">Descrição</h4>
-            <p data-i18n="svc3.desc">Arquitetura e consulta de dados em nuvem combinadas com automação de rotinas operacionais e corporativas, reduzindo trabalho manual e aumentando a confiabilidade dos dados.</p>
+            <p data-i18n="svc3.desc">Identificação de oportunidades de melhoria nos processos corporativos, buscando simplificar rotinas, reduzir atividades manuais e aumentar a produtividade. Desenvolvimento de soluções que integram informações, pessoas e processos para melhorar a execução das atividades.</p>
             <h4 data-i18n="label.skills">Skills &amp; ferramentas</h4>
-            <ul class="tags"><li>AWS (S3, Glue, Athena)</li><li>Power Automate</li><li>VBA</li><li>Git</li><li>GitHub</li><li>Linux</li></ul>
+            <ul class="tags"><li data-i18n="svc3.tag1">Power Automate</li><li data-i18n="svc3.tag2">Excel VBA</li><li data-i18n="svc3.tag3">Power Query</li><li data-i18n="svc3.tag4">Python</li><li data-i18n="svc3.tag5">Inteligência Artificial</li><li data-i18n="svc3.tag6">Metodologias Ágeis</li></ul>
           </div></div>
         </article>
       </div>
@@ -121,125 +137,102 @@
 
     <!-- CARREIRA -->
     <section class="career" id="carreira">
-      <h2 class="center-title reveal">
-        <span data-i18n="career.t1">Minha carreira</span> <em>&amp;</em><br /><span data-i18n="career.t2">experiência</span>
+      <h2 class="mix-title career-title reveal">
+        <span class="b" data-i18n="career.t1">Minha carreira</span> <span class="i" data-i18n="career.conjunction">e</span><br />
+        <span class="a" data-i18n="career.t2">experiência</span>
       </h2>
       <div class="timeline">
         <span class="timeline-line"><span class="timeline-dot"></span></span>
         <article class="job">
-          <div class="job-role"><h3 data-i18n="job1.role">Estagiário de Análise de Dados e Produtos</h3><p class="job-org"><span class="brand brand-logo"><img src="assets/logos/itau.png" alt="" />Itaú Unibanco</span></p></div>
-          <p class="job-years">2026 –<br /><span data-i18n="years.now">Atual</span></p>
-          <p class="job-desc" data-i18n="job1.desc">Atuação na área de produtos PJ (BUPJ) com foco em Customer Experience. Construção de análises exploratórias, cruzamento de bases via SQL e Python, estruturação de métricas de produto na AWS e automação de relatórios executivos para apoiar decisões estratégicas.</p>
+          <div class="job-role"><h3 data-i18n="job1.role">Analista de Business Intelligence e Orçamento</h3></div>
+          <p class="job-years"><span data-i18n="job1.from">Jun/2022</span> – <span data-i18n="job1.until">Nov/2026</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="job1.org"><span class="brand brand-logo brand-senac"><img src="assets/logos/Senac_logo.svg" alt="Senac" /></span><span>SENAC/RN</span></p><p data-i18n="job1.desc">Desenvolvimento de soluções de BI de ponta a ponta, da identificação das fontes à apresentação. Extração, limpeza, padronização e integração de dados de SQL, planilhas e sistemas corporativos. Criação de dashboards, KPIs e relatórios para desempenho, metas e resultados financeiros. Modelagem dimensional, medidas DAX, Power Query, SQL e automação de rotinas com Excel/VBA. Acompanhamento da Execução Financeira, suporte ao orçamento.</p></div>
         </article>
         <article class="job">
-          <div class="job-role"><h3 data-i18n="job2.role">Google Student Ambassador &amp; Creator</h3><p class="job-org"><span class="brand brand-google"><i class="brand-g" aria-hidden="true"></i>Google</span> <span class="brand brand-logo brand-fiap"><img src="assets/logos/fiap.png" alt="FIAP" />Content Lab</span></p></div>
-          <p class="job-years">2026 –<br /><span data-i18n="years.now">Atual</span></p>
-          <p class="job-desc" data-i18n="job2.desc">Representante estudantil oficial do Google e criador de conteúdo no ecossistema da FIAP. Liderança de iniciativas acadêmicas em tecnologia, inteligência artificial e engenharia de software, conectando a comunidade estudantil às ferramentas do mercado.</p>
+          <div class="job-role"><h3 data-i18n="job2.role">Coordenador de Estoques e Analista Fiscal</h3></div>
+          <p class="job-years"><span data-i18n="job2.from">Mai/2020</span> – <span data-i18n="job2.until">Jan/2022</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="job2.org"><span class="brand brand-logo brand-gentil"><img src="assets/logos/Gentil.svg" alt="Gentil Negócios" /></span></p><p data-i18n="job2.desc">Coordenação de inventários, movimentações, indicadores, equipes e melhorias logísticas. Análise e apuração de tributos, escrituração, conciliação fiscal e obrigações acessórias. Suporte às áreas contábil, financeira e administrativa com foco em precisão e conformidade.</p></div>
         </article>
         <article class="job">
-          <div class="job-role"><h3 data-i18n="job3.role">Fundador &amp; Gestor de Operações e Dados</h3><p class="job-org"><span class="brand brand-logo brand-criart"><img src="assets/logos/criart.png" alt="" />CriArt Vieira</span></p></div>
-          <p class="job-years">2025 –<br /><span data-i18n="years.now">Atual</span></p>
-          <p class="job-desc" data-i18n="job3.desc">Criação e gestão completa de e-commerce próprio nos marketplaces Shopee e Mercado Livre. Estruturação de precificação orientada a dados, controle analítico de estoque, automação do fluxo de pedidos e gestão logística e financeira.</p>
+          <div class="job-role"><h3 data-i18n="job3.role">Coordenador, Analista e Estagiário de Prevenção de Perdas</h3></div>
+          <p class="job-years"><span data-i18n="job3.from">Mar/2013</span> – <span data-i18n="job3.until">Abr/2020</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="job3.org"><span class="brand brand-logo brand-nordestao"><img src="assets/logos/nordestao.svg" alt="Nordestão Supermercado" /></span></p><p data-i18n="job3.desc">Coordenação de inventários e movimentações, gestão de equipes, treinamentos e melhorias logísticas. Acompanhamento de indicadores, suporte à gestão e execução de rotinas administrativas.</p></div>
         </article>
         <article class="job">
-          <div class="job-role"><h3 data-i18n="job4.role">Auxiliar de E-commerce &amp; Automação</h3><p class="job-org">Império do Banho</p></div>
-          <p class="job-years">2025</p>
-          <p class="job-desc" data-i18n="job4.desc">Otimização da operação digital por meio de automações avançadas em Excel e VBA, integração e conciliação de dados no sistema ERP e melhoria contínua no fluxo de processamento de pedidos.</p>
+          <div class="job-role"><h3 data-i18n="job4.role">Analista de Processos, Assistente  e Operador de Caixa</h3></div>
+          <p class="job-years"><span data-i18n="job4.from">Jan/2009</span> – <span data-i18n="job4.until">Jan/2013</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="job4.org"><span class="brand brand-logo brand-sams"><img src="assets/logos/sams.svg" alt="Sam's Club" /></span></p><p data-i18n="job4.desc">Atuação em auditoria, controle de processos e rotinas administrativas, com foco em controles internos, prevenção de perdas e eficiência operacional. Experiência também como operador de caixa (PDV), realizando atendimento ao cliente, registro de mercadorias, recebimentos e fechamento de caixa.</p></div>
         </article>
         <article class="job">
-          <div class="job-role"><h3 data-i18n="job5.role">Jovem Aprendiz Administrativo (CCO)</h3><p class="job-org">Viação Pirajuçara</p></div>
-          <p class="job-years">2024 –<br />2025</p>
-          <p class="job-desc" data-i18n="job5.desc">Atuação no Centro de Controle Operacional monitorando rotas e ocorrências em tempo real. Desenvolvimento de planilhas automatizadas com VBA para consolidação de indicadores operacionais e ganho de agilidade na geração de relatórios.</p>
+          <div class="job-role"><h3 data-i18n="job5.role">Operador de Produção</h3></div>
+          <p class="job-years"><span data-i18n="job5.from">Fev/2006</span> – <span data-i18n="job5.until">Dez/2009</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="job5.org"><span class="brand brand-logo brand-alpargatas"><img src="assets/logos/alpargatas.svg" alt="Alpargatas" /></span></p><p data-i18n="job5.desc">Atuação no suporte à linha de produção, realizando o abastecimento e a movimentação de materiais entre os setores de almoxarifado, corte, costura e pintura, garantindo o fluxo contínuo de insumos e o atendimento às demandas da montagem e produção.</p></div>
         </article>
       </div>
 
       <!-- FORMAÇÃO ACADÊMICA -->
-      <h3 class="edu-title reveal" data-i18n="edu.title">Formação acadêmica</h3>
+      <h3 class="mix-title edu-title reveal" data-i18n-html="edu.title"><span class="b">Formação</span> <span class="a">Acadêmica</span></h3>
       <div class="timeline edu">
         <article class="job active">
-          <div class="job-role"><h3 data-i18n="edu.degree">Bacharelado em Engenharia de Software</h3><p class="job-org"><span class="brand brand-logo brand-fiap"><img src="assets/logos/fiap.png" alt="FIAP" /></span></p></div>
-          <p class="job-years">2026 –<br />2029</p>
-          <div class="job-desc">
-            <p data-i18n-html="edu.gs"></p>
-            <p class="award" data-i18n-html="edu.next"></p>
-          </div>
+          <div class="job-role"><h3 data-i18n="edu1.degree">Tecnologia em Análise e Desenvolvimento de Sistemas</h3></div>
+          <p class="job-years"><span data-i18n="edu1.periodStart">2026 –</span><br /><span data-i18n="edu1.periodEnd">Em andamento</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="edu1.org"><span class="brand brand-logo brand-senac"><img src="assets/logos/Senac_logo.svg" alt="Senac" /></span></p></div>
+        </article>
+        <article class="job active">
+          <div class="job-role"><h3 data-i18n="edu2.degree">MBA Executivo em Gerenciamento de Projetos</h3></div>
+          <p class="job-years"><span data-i18n="edu2.periodStart">2026 –</span><br /><span data-i18n="edu2.periodEnd">Em andamento</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="edu2.org"><span class="brand brand-logo brand-iguacu"><img src="assets/logos/faculde%20igua%C3%A7u.svg" alt="Faculdade Iguaçu" /></span></p></div>
+        </article>
+        <article class="job active">
+          <div class="job-role"><h3 data-i18n="edu3.degree">Pós em Planejamento, Finanças e Orçamento Público</h3></div>
+          <p class="job-years"><span data-i18n="edu3.periodStart">2025 –</span><br /><span data-i18n="edu3.periodEnd">2026</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="edu3.org"><span class="brand brand-logo brand-iguacu"><img src="assets/logos/faculde%20igua%C3%A7u.svg" alt="Faculdade Iguaçu" /></span></p></div>
+        </article>
+        <article class="job active">
+          <div class="job-role"><h3 data-i18n="edu4.degree">Bacharelado em Ciências Contábeis</h3></div>
+          <p class="job-years"><span data-i18n="edu4.periodStart">2014 –</span><br /><span data-i18n="edu4.periodEnd">2018</span></p>
+          <div class="job-desc"><p class="job-org" data-i18n-html="edu4.org"><span class="brand brand-logo brand-unp"><img src="assets/logos/logo-unp.svg" alt="Universidade Potiguar" /></span></p></div>
         </article>
       </div>
     </section>
 
-    <!-- PROJETOS: carrossel horizontal movido pela rolagem -->
+    <!-- PROJETOS: grid 2 colunas com painéis Power BI -->
     <section class="projects" id="projetos">
-      <div class="projects-sticky">
-        <header class="projects-head">
-          <h2><span data-i18n="projects.my">Meus</span> <em data-i18n="projects.title">Projetos</em></h2>
-          <div class="projects-progress">
-            <span class="projects-count"><b data-counter>01</b> / <span data-total>02</span></span>
-            <span class="bar"><span class="bar-fill"></span></span>
+      <h2 class="mix-title projects-title reveal" data-i18n-html="projects.heading">
+        <span class="b">Meus</span> <span class="a">Projetos</span>
+      </h2>
+      <div class="projects-grid">
+        <article class="pcard featured">
+          <a class="pthumb pthumb-media-wrap" href="https://app.powerbi.com/view?r=eyJrIjoiYmFmYmUwYTQtZDYyOS00OTJmLThhZDYtOGZiYWZlMzE2N2JiIiwidCI6ImM1MTk0N2I1LTYzMDktNDMwNC05NWJlLTUyMDg3NGY0MTZhMCJ9" target="_blank" rel="noopener noreferrer">
+            <img class="pthumb-media" src="assets/epi.png" alt="Capa do painel Power BI — Empresa Varejista de EPIs" loading="lazy" />
+            <span class="pthumb-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="pnum">01 · Power BI</p>
+          <h3 data-i18n="p1.title">Empresa Varejista de EPIs</h3>
+          <p class="pcat" data-i18n="p1.cat">Business Intelligence · Gestão &amp; Vendas</p>
+          <p class="pdesc" data-i18n="p1.desc">Painel interativo em Power BI para acompanhamento de vendas, faturamento, estoque e performance comercial de empresa varejista de EPIs.</p>
+          <h4 data-i18n="label.tech">Tecnologias</h4>
+          <ul class="ptech" data-tech="powerbi sql excel"></ul>
+          <div class="plinks">
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiYmFmYmUwYTQtZDYyOS00OTJmLThhZDYtOGZiYWZlMzE2N2JiIiwidCI6ImM1MTk0N2I1LTYzMDktNDMwNC05NWJlLTUyMDg3NGY0MTZhMCJ9" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.open">Abrir painel</span></a>
           </div>
-        </header>
-        <div class="projects-track">
-          <!-- Projeto real: StudyCam AI (2º lugar no Challenge FIAP NEXT), publicado na Google Play -->
-          <article class="pcard featured">
-            <a class="pthumb pthumb-media-wrap" href="https://play.google.com/store/apps/details?id=com.studycam" target="_blank" rel="noopener">
-              <video class="pthumb-media" src="assets/projects/studycam.mp4" poster="assets/projects/studycam-poster.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Demonstração do app StudyCam AI"></video>
-              <span class="pthumb-badge">Google Play</span>
-              <span class="pthumb-arrow" aria-hidden="true">↗</span>
-            </a>
-            <p class="pnum">01 · <img class="pnum-logo" src="assets/logos/fiap-next.png" alt="FIAP NEXT" /> <span data-i18n="projects.award">2º lugar no Challenge</span></p>
-            <h3>StudyCam AI</h3>
-            <p class="pcat" data-i18n="p1.cat">App Android · IA generativa</p>
-            <p class="pdesc" data-i18n="p1.desc">App de estudos que transforma fotos do caderno e documentos em resumos com IA, tira dúvidas com um tutor virtual e gera simulados. Suporta mais de 90 idiomas.</p>
-            <h4 data-i18n="label.tech">Tecnologias</h4>
-            <ul class="ptech" data-tech="kotlin gemini firebase"></ul>
-          </article>
-          <!-- Projeto real: OrbitCore (campeão da Global Solution, 1º semestre de Eng. de Software) -->
-          <article class="pcard featured">
-            <a class="pthumb pthumb-media-wrap" href="https://iantassiotto.github.io/Projeto_OrbitCore/" target="_blank" rel="noopener">
-              <img class="pthumb-media orbit" src="assets/projects/orbitcore.jpg" alt="Protótipo da sonda OrbitCore com vela solar" loading="lazy" />
-              <span class="pthumb-badge" data-i18n="projects.prototype">Protótipo</span>
-              <span class="pthumb-arrow" aria-hidden="true">↗</span>
-            </a>
-            <p class="pnum">02 · <span class="trophy" aria-hidden="true">🏆</span> <span data-i18n="projects.gs">Campeão da Global Solution</span></p>
-            <h3>OrbitCore</h3>
-            <p class="pcat" data-i18n="p2.cat">IoT · Ciência de dados · Web</p>
-            <p class="pdesc" data-i18n="p2.desc">Sonda autônoma com vela solar para explorar o sistema TRAPPIST-1: Arduino + RFID identifica cada planeta, uma central em Python calcula a habitabilidade (ESI) e as órbitas (3ª Lei de Kepler), e um site interativo apresenta a missão.</p>
-            <h4 data-i18n="label.tech">Tecnologias</h4>
-            <ul class="ptech" data-tech="arduino rfid python html css javascript"></ul>
-            <div class="plinks">
-              <a href="https://www.youtube.com/watch?v=8CI5FU4M9v0" target="_blank" rel="noopener"><span data-i18n="projects.video">Vídeo</span></a>
-              <a href="https://iantassiotto.github.io/Projeto_OrbitCore/" target="_blank" rel="noopener"><span data-i18n="projects.site">Site</span></a>
-              <a href="https://github.com/FIAP-EngSoft-Jhota/OrbitCore" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <!-- REDES: dois bonecos puxam os blocos do LinkedIn e do TikTok por cordas; tudo guiado pela rolagem -->
-    <section class="duel" id="redes">
-      <div class="duel-sticky">
-        <canvas id="duel" aria-label="Dois avatares puxando os logos do LinkedIn e do TikTok por cordas"></canvas>
-
-        <header class="duel-head">
-          <p class="duel-kicker" data-i18n="duel.kicker">Redes sociais</p>
-          <h2><span class="li">LinkedIn</span> <em>×</em> <span class="tt">TikTok</span></h2>
-          <p class="duel-sub" data-i18n="duel.sub">Meu alcance em cada rede, frente a frente.</p>
-        </header>
-
-        <a class="duel-stat" data-side="li" href="https://www.linkedin.com/in/jhotadev/" target="_blank" rel="noopener">
-          <p class="ds-name">LinkedIn</p>
-          <p class="ds-period" data-i18n="duel.liPeriod">em 2026</p>
-          <p class="ds-num"><b data-count="38180">0</b></p>
-          <p class="ds-metric" data-i18n="duel.liMetric">impressões</p>
-        </a>
-        <a class="duel-stat" data-side="tt" href="https://www.tiktok.com/@jhotadev" target="_blank" rel="noopener">
-          <p class="ds-name">TikTok</p>
-          <p class="ds-period" data-i18n="duel.ttPeriod">últimos 90 dias</p>
-          <p class="ds-num"><b data-count="912500">0</b></p>
-          <p class="ds-metric" data-i18n="duel.ttMetric">visualizações</p>
-        </a>
-
-        <p class="duel-note" data-i18n="duel.note">LinkedIn: impressões em 2026 · TikTok (@jhotadev): visualizações nos últimos 90 dias.</p>
+        <article class="pcard featured">
+          <a class="pthumb pthumb-media-wrap" href="https://app.powerbi.com/view?r=eyJrIjoiODgwZmM5ODUtOWM3OS00NGIxLWFjMWMtYzdhNzE1ZGRlMTBhIiwidCI6ImM1MTk0N2I1LTYzMDktNDMwNC05NWJlLTUyMDg3NGY0MTZhMCJ9" target="_blank" rel="noopener noreferrer">
+            <img class="pthumb-media" src="assets/cadeg.png" alt="Capa do painel Power BI — Mercado de Trabalho" loading="lazy" />
+            <span class="pthumb-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="pnum">02 · Power BI</p>
+          <h3 data-i18n="p2.title">Mercado de Trabalho</h3>
+          <p class="pcat" data-i18n="p2.cat">Observatório · Análise Socioeconômica</p>
+          <p class="pdesc" data-i18n="p2.desc">Observatório interativo em Power BI com indicadores de emprego, ocupações, evolução salarial e tendências regionais do mercado de trabalho.</p>
+          <h4 data-i18n="label.tech">Tecnologias</h4>
+          <ul class="ptech" data-tech="powerbi python sql excel"></ul>
+          <div class="plinks">
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiODgwZmM5ODUtOWM3OS00NGIxLWFjMWMtYzdhNzE1ZGRlMTBhIiwidCI6ImM1MTk0N2I1LTYzMDktNDMwNC05NWJlLTUyMDg3NGY0MTZhMCJ9" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.open">Abrir painel</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -269,56 +262,45 @@
 
     <!-- CONTATO -->
     <section class="contact" id="contato">
-      <h2 class="contact-title reveal" data-i18n="contact.title">Contato</h2>
-      <div class="contact-grid reveal">
-        <div class="contact-col">
-          <h4>Email</h4>
-          <a class="contact-value" data-email href="#"></a>
-          <h4 data-i18n="contact.location">Localização</h4>
-          <p class="contact-value" data-i18n="contact.city">São Paulo, Brasil</p>
+      <h2 class="mix-title contact-title reveal" data-i18n-html="contact.heading">
+        <span class="b">Entre em</span> <span class="a">Contato</span>
+      </h2>
+      <div class="contact-card reveal">
+        <div class="contact-top-pills">
+          <div class="contact-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="contact.status">Disponível para projetos e oportunidades em BI &amp; Dados</span>
+          </div>
+          <a class="contact-whatsapp-pill" href="https://wa.me/558488618300" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#ffffff" d="M12.03 5.25a6.72 6.72 0 0 0-5.78 10.15l-.95 3.45 3.53-.92a6.72 6.72 0 1 0 3.2-12.68zm0 12.3a5.54 5.54 0 0 1-2.83-.78l-.2-.12-2.09.55.56-2.04-.13-.21a5.57 5.57 0 1 1 4.69 2.6zm3.06-4.17c-.17-.08-.99-.49-1.15-.54-.15-.06-.27-.08-.38.08-.11.17-.43.54-.53.66-.1.11-.2.13-.36.04-.17-.08-.71-.26-1.35-.83-.5-.45-.84-1-.94-1.17-.1-.17-.01-.26.07-.34.08-.08.17-.2.25-.3.08-.1.11-.17.17-.28.06-.11.03-.21-.01-.29-.04-.08-.38-.92-.52-1.26-.14-.33-.28-.29-.38-.29h-.32c-.11 0-.29.04-.45.21-.15.17-.59.58-.59 1.4 0 .83.6 1.63.69 1.74.08.11 1.19 1.82 2.88 2.55.4.17.72.28.96.36.4.13.77.11 1.06.07.32-.05.99-.4 1.13-.8.14-.39.14-.73.1-.8-.04-.07-.15-.11-.32-.2z"/></svg>
+            <span>+55 (84) 8861-8300</span>
+          </a>
         </div>
-        <div class="contact-col">
-          <h4>Social</h4>
-          <a class="arrow-link" href="https://github.com/jhotadev" target="_blank" rel="noopener">GitHub</a>
-          <a class="arrow-link" href="https://www.linkedin.com/in/jhotadev/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="arrow-link" href="https://www.tiktok.com/@jhotadev" target="_blank" rel="noopener">TikTok</a>
-          <a class="arrow-link" href="https://www.instagram.com/jhotadev/" target="_blank" rel="noopener">Instagram</a>
+        <div class="contact-meta">
+          <div class="contact-item">
+            <h4>Email</h4>
+            <a class="contact-value" data-email data-email-link href="#"></a>
+          </div>
+          <div class="contact-item">
+            <h4 data-i18n="contact.location">Localização</h4>
+            <p class="contact-value" data-i18n="contact.city">Parnamirim/RN, Brasil</p>
+          </div>
         </div>
-        <div class="contact-col signature">
-          <p class="sig-by" data-i18n="footer.by">Desenvolvido por</p>
-          <p class="sig-name">João</p>
-          <p class="copy">© 2026</p>
+        <div class="contact-actions">
+          <button type="button" class="contact-btn primary" data-copy-email>
+            <span data-i18n="contact.copy">Copiar e-mail</span>
+          </button>
+          <a class="contact-btn" data-email-link href="#">
+            <span data-i18n="contact.send">Enviar e-mail</span>
+          </a>
+          <a class="contact-btn" href="assets/projects/CV_Carlos_Euclides_de_Souza-2026.pdf" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="contact.cv">Baixar Currículo</span>
+          </a>
         </div>
       </div>
-      <!-- Crédito exigido pela licença CC BY 4.0 do modelo 3D: discreto, abre ao clicar -->
-      <details class="credit">
-        <summary data-i18n="footer.credits">Créditos</summary>
-        <p>
-          <span data-i18n="footer.model">Modelo 3D</span>:
-          <a href="https://sketchfab.com/3d-models/boneco-2dd8e66fe41f4a5090a35cdb320b89bf" target="_blank" rel="noopener">“BONECO”</a>
-          <span data-i18n="footer.byAuthor">por</span>
-          <a href="https://sketchfab.com/dapenha" target="_blank" rel="noopener">DAPENHA</a>
-          (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>),
-          <span data-i18n="footer.modified">modificado</span>
-        </p>
-      </details>
+      <p class="copy contact-copy">© 2026 Carlos Euclides</p>
     </section>
   </main>
-
-  <aside class="socials">
-    <a href="https://github.com/jhotadev" target="_blank" rel="noopener" aria-label="GitHub">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/jhotadev/" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>
-    </a>
-    <a href="https://www.tiktok.com/@jhotadev" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
-    </a>
-    <a href="https://www.instagram.com/jhotadev/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>
-    </a>
-  </aside>
 
   <!-- Cortina da troca de idioma -->
   <div class="lang-curtain" aria-hidden="true"><span></span></div>
