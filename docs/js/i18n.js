@@ -16,6 +16,7 @@ export const I18N = {
     'nav.about': 'Sobre Mim', 'nav.what': 'O que eu faço', 'nav.projects': 'Projetos', 'nav.contact': 'Contato',
     'hero.greet': 'Olá! Eu sou', 'hero.cta': 'CONHEÇA OS MEUS PROJETOS',
     'hero.cv': 'BAIXAR MEU CURRÍCULO EM PDF',
+    'hero.contact': 'ENTRE EM CONTATO',
 
     'about.tag': '<span class="b">Sobre</span> <span class="a">Mim</span>',
     'about.text': `Formado em Contabilidade pela ${unp}, além de possuir Pós graduação em Gestão Orçamentária e Financeira, e MBA em Planejamento, Finanças e Orçamento Público, ambas pela ${faculdadeIguacu}. Atualmente estou cursando Análise e Desenvolvimento de Sistemas pelo ${senac}. Meu trabalho é compreender as necessidades do negócio e transformar informações em soluções que contribuam para decisões mais assertivas. Busco simplificar processos, identificar oportunidades de melhoria e desenvolver iniciativas que gerem resultados concretos para a organização.`,
@@ -88,6 +89,7 @@ export const I18N = {
     'nav.about': 'About', 'nav.what': 'What I do', 'nav.projects': 'Projects', 'nav.contact': 'Contact',
     'hero.greet': "Hi! I'm", 'hero.cta': 'Explore my projects',
     'hero.cv': 'DOWNLOAD CV (PDF)',
+    'hero.contact': 'GET IN TOUCH',
 
     'about.tag': '<span class="b">About</span> <span class="a">me</span>',
     'about.text': `I have a degree in Accounting from ${unp}, as well as a postgraduate degree in Budgetary and Financial Management and an MBA in Public Planning, Finance, and Budgeting, both from ${faculdadeIguacu}. I am currently studying Systems Analysis and Development at ${senac}. My work involves understanding business needs and turning information into solutions that support better-informed decisions. I aim to simplify processes, identify improvement opportunities, and develop initiatives that deliver tangible results for the organization.`,
@@ -160,6 +162,7 @@ export const I18N = {
     'nav.about': 'Sobre mí', 'nav.what': 'Qué hago', 'nav.projects': 'Proyectos', 'nav.contact': 'Contacto',
     'hero.greet': '¡Hola! Soy', 'hero.cta': 'Conoce mis proyectos',
     'hero.cv': 'DESCARGAR CURRÍCULUM EN PDF',
+    'hero.contact': 'PONTE EN CONTACTO',
 
     'about.tag': '<span class="b">Sobre</span> <span class="a">mí</span>',
     'about.text': `Soy graduado en Contabilidad por ${unp}, y además tengo un posgrado en Gestión Presupuestaria y Financiera y un MBA en Planificación, Finanzas y Presupuesto Público, ambos por ${faculdadeIguacu}. Actualmente estoy cursando Análisis y Desarrollo de Sistemas en ${senac}. Mi trabajo consiste en comprender las necesidades del negocio y transformar la información en soluciones que contribuyan a tomar decisiones más acertadas. Busco simplificar procesos, identificar oportunidades de mejora y desarrollar iniciativas que generen resultados concretos para la organización.`,
